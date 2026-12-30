@@ -47,4 +47,18 @@ describe("LandingPage", () => {
 
     expect(context.signOut).toHaveBeenCalled()
   })
+
+  it("lets a signed in user open the account deletion", async () => {
+    const { context, actor } = setup({ user: { id: 1, email: "me@example.com" } })
+
+    await actor.click(screen.getByRole("button", { name: "Supprimer mon compte" }))
+
+    expect(context.openDeleteAccount).toHaveBeenCalled()
+  })
+
+  it("does not offer the account deletion to a visitor", () => {
+    setup()
+
+    expect(screen.queryByRole("button", { name: "Supprimer mon compte" })).not.toBeInTheDocument()
+  })
 })
