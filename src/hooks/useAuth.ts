@@ -4,6 +4,7 @@ import type { User } from "@/lib/auth"
 export type AuthContextValue = {
   user: User | null
   openAuth: () => void
+  openDeleteAccount: () => void
   signOut: () => Promise<void>
 }
 

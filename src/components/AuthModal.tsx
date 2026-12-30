@@ -32,7 +32,7 @@ export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
       const authenticate = mode === "login" ? login : signup
       const user = await authenticate(email, password)
       onAuthenticated(user)
-      onOpenChange(false)
+      handleOpenChange(false)
     } catch (e) {
       setError(e instanceof Error ? e.message : "Une erreur est survenue")
     } finally {
@@ -45,8 +45,18 @@ export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
     setError(null)
   }
 
+  function handleOpenChange(value: boolean) {
+    if (!value) {
+      setMode("login")
+      setEmail("")
+      setPassword("")
+      setError(null)
+    }
+    onOpenChange(value)
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="rounded-[20px] p-6 sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold">Bienvenue sur Next</DialogTitle>

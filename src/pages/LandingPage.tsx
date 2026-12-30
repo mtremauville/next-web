@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { useAuth } from "@/hooks/useAuth"
 
 export default function LandingPage() {
-  const { user, openAuth, signOut } = useAuth()
+  const { user, openAuth, openDeleteAccount, signOut } = useAuth()
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 p-6 text-center">
@@ -12,6 +12,9 @@ export default function LandingPage() {
           <p>{user.email}</p>
           <Button variant="outline" onClick={signOut}>
             Se déconnecter
+          </Button>
+          <Button variant="destructive" onClick={openDeleteAccount}>
+            Supprimer mon compte
           </Button>
         </>
       ) : (
