@@ -10,6 +10,7 @@ function setup(overrides: Partial<AuthContextValue> = {}) {
     user: null,
     openAuth: vi.fn(),
     signOut: vi.fn().mockResolvedValue(undefined),
+    openDeleteAccount: vi.fn(),
     ...overrides,
   }
 
