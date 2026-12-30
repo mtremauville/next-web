@@ -47,9 +47,9 @@ export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="rounded-[20px] p-6 sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Bienvenue sur Next</DialogTitle>
+          <DialogTitle className="text-xl font-bold">Bienvenue sur Next</DialogTitle>
           <DialogDescription>Connecte-toi ou crée un compte pour garder ta liste.</DialogDescription>
         </DialogHeader>
 
@@ -65,6 +65,7 @@ export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
             <Label htmlFor="auth-email">Email</Label>
             <Input
               id="auth-email"
+              className="h-10 rounded-xl"
               type="email"
               autoComplete="email"
               required
@@ -77,6 +78,7 @@ export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
             <Label htmlFor="auth-password">Mot de passe</Label>
             <Input
               id="auth-password"
+              className="h-10 rounded-xl"
               type="password"
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               required
@@ -91,7 +93,7 @@ export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
             </p>
           )}
 
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={pending} className="h-10 w-full rounded-xl font-semibold shadow-[0_4px_20px_rgba(255,176,0,0.18)]">
             {mode === "login" ? "Se connecter" : "Créer mon compte"}
           </Button>
         </form>
