@@ -1,0 +1,101 @@
+import { useState } from "react"
+import type { FormEvent } from "react"
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { login, signup } from "@/lib/auth"
+import type { User } from "@/lib/auth"
+
+type Mode = "login" | "signup"
+
+type Props = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onAuthenticated: (user: User) => void
+}
+
+export function AuthModal({ open, onOpenChange, onAuthenticated }: Props) {
+  const [mode, setMode] = useState<Mode>("login")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setError(null)
+    setPending(true)
+
+    try {
+      const authenticate = mode === "login" ? login : signup
+      const user = await authenticate(email, password)
+      onAuthenticated(user)
+      onOpenChange(false)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Une erreur est survenue")
+    } finally {
+      setPending(false)
+    }
+  }
+
+  function handleModeChange(value: string) {
+    setMode(value as Mode)
+    setError(null)
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Bienvenue sur Next</DialogTitle>
+          <DialogDescription>Connecte-toi ou crée un compte pour garder ta liste.</DialogDescription>
+        </DialogHeader>
+
+        <Tabs value={mode} onValueChange={handleModeChange}>
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="login">Connexion</TabsTrigger>
+            <TabsTrigger value="signup">Inscription</TabsTrigger>
+          </TabsList>
+        </Tabs>
+
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <div className="grid gap-2">
+            <Label htmlFor="auth-email">Email</Label>
+            <Input
+              id="auth-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="auth-password">Mot de passe</Label>
+            <Input
+              id="auth-password"
+              type="password"
+              autoComplete={mode === "login" ? "current-password" : "new-password"}
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </div>
+
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+
+          <Button type="submit" disabled={pending}>
+            {mode === "login" ? "Se connecter" : "Créer mon compte"}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}

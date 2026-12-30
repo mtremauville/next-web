@@ -1,3 +1,22 @@
+import { Button } from "@/components/ui/button"
+import { useAuth } from "@/hooks/useAuth"
+
 export default function LandingPage() {
-  return <h1>Landing</h1>
+  const { user, openAuth, signOut } = useAuth()
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 p-6 text-center">
+      <h1 className="text-4xl font-bold">Next</h1>
+      {user ? (
+        <>
+          <p>{user.email}</p>
+          <Button variant="outline" onClick={signOut}>
+            Se déconnecter
+          </Button>
+        </>
+      ) : (
+        <Button onClick={openAuth}>Se connecter</Button>
+      )}
+    </main>
+  )
 }
